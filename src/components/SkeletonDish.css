@@ -1,0 +1,14 @@
+.skeleton-card {
+    background: var(--ion-card-background);
+}
+
+.skeleton-image-container {
+    background: var(--ion-color-light);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.order-card-info ion-skeleton-text {
+    --background: rgba(var(--ion-text-color-rgb), 0.05);
+    --background-focused: rgba(var(--ion-text-color-rgb), 0.1);
+}

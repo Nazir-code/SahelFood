@@ -1,0 +1,112 @@
+.menu-admin-content {
+    --background: var(--ion-background-color);
+}
+
+.admin-container {
+    padding: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.admin-header-actions {
+    margin-bottom: 24px;
+}
+
+.add-dish-btn {
+    --border-radius: 12px;
+    height: 48px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    color: var(--ion-color-medium);
+}
+
+.swipe-hint ion-icon {
+    font-size: 18px;
+}
+
+.swipe-hint ion-note {
+    font-size: 0.85rem;
+}
+
+.admin-dish-list {
+    background: transparent;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.admin-dish-item {
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --background: var(--ion-card-background);
+}
+
+.admin-thumbnail {
+    width: 64px;
+    height: 64px;
+    --border-radius: 12px;
+    margin-right: 16px;
+}
+
+.admin-dish-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.admin-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.status-badge {
+    font-size: 0.65rem;
+    --padding-start: 6px;
+    --padding-end: 6px;
+    --padding-top: 2px;
+    --padding-bottom: 2px;
+    border-radius: 4px;
+}
+
+.admin-dish-category {
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+    text-transform: capitalize;
+    margin: 0 0 6px;
+}
+
+.admin-dish-price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+    margin: 0;
+}
+
+.admin-desktop-actions {
+    display: flex;
+    gap: 4px;
+}
+
+@media (max-width: 576px) {
+    .admin-desktop-actions {
+        display: none;
+    }
+}
+
+
+ion-item-option {
+    padding: 0 16px;
+}
+
+ion-item-option ion-icon {
+    font-size: 24px;
+}
