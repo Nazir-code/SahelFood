@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Order } from '../models/Order';
+import { initialMenu } from '../data/mockMenu';
 
 interface OrderContextType {
     orders: Order[];
@@ -24,6 +25,34 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 console.error("Failed to parse saved orders", e);
                 setOrders([]);
             }
+        } else {
+            // Add some demo orders for first-time visual check on Vercel
+            const demoOrders: Order[] = [
+                {
+                    id: 'CMD-7892',
+                    userId: 'client',
+                    username: 'client',
+                    items: [
+                        { ...initialMenu[2], quantity: 2 },
+                        { ...initialMenu[7], quantity: 1 }
+                    ],
+                    total: 8000,
+                    status: 'payé',
+                    date: new Date(Date.now() - 3600000 * 2).toISOString() // 2 hours ago
+                },
+                {
+                    id: 'CMD-4521',
+                    userId: 'admin',
+                    username: 'admin',
+                    items: [
+                        { ...initialMenu[0], quantity: 3 }
+                    ],
+                    total: 7500,
+                    status: 'en cours',
+                    date: new Date(Date.now() - 3600000 * 24).toISOString() // Yesterday
+                }
+            ];
+            setOrders(demoOrders);
         }
         setIsLoading(false);
     }, []);

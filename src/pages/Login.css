@@ -1,5 +1,7 @@
 .login-content {
     --background: linear-gradient(145deg, #2D2A26 0%, #C45D3E 100%);
+    display: flex;
+    flex-direction: column;
 }
 
 .login-container {
@@ -7,71 +9,119 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100%;
-    padding: 20px;
+    min-height: 100%;
+    padding: 24px 16px;
+    width: 100%;
+    margin: auto;
+    /* Centering helper */
 }
 
 /* Branding */
 .login-branding {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .login-logo {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(10px);
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 0 auto 16px;
-    font-size: 36px;
+    font-size: 40px;
     color: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
 .login-app-name {
     font-size: 1.8rem;
-    font-weight: 700;
+    font-weight: 800;
     color: #fff;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
 }
 
 .login-tagline {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
     margin: 0;
+    max-width: 280px;
 }
 
 /* Card */
 .login-card {
     width: 100%;
-    max-width: 400px;
-    padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 420px;
+    margin: 0;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
     background: var(--ion-card-background);
 }
 
 .login-title {
     text-align: center;
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 700;
     margin-bottom: 24px;
-    color: var(--ion-text-color);
+    color: var(--ion-color-dark);
 }
 
 .login-item {
     --padding-start: 0;
     --inner-padding-end: 0;
     margin-bottom: 16px;
+    --background: transparent;
 }
 
 .login-button {
     margin-top: 24px;
-    --border-radius: 12px;
-    height: 48px;
-    font-weight: 600;
-    --box-shadow: 0 4px 14px rgba(196, 93, 62, 0.3);
+    --border-radius: 14px;
+    height: 52px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    --box-shadow: 0 4px 14px rgba(196, 93, 62, 0.4);
+}
+
+/* --- MOBILE OPTIMIZATION --- */
+@media (max-width: 480px) {
+    .login-logo {
+        width: 64px;
+        height: 64px;
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .login-app-name {
+        font-size: 1.5rem;
+    }
+
+    .login-tagline {
+        font-size: 0.9rem;
+    }
+
+    .login-card {
+        padding: 8px;
+    }
+}
+
+/* Handle very short screens */
+@media (max-height: 600px) {
+    .login-container {
+        justify-content: flex-start;
+        padding-top: 20px;
+    }
+
+    .login-branding {
+        margin-bottom: 16px;
+    }
+
+    .login-logo {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
 }
