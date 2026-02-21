@@ -97,6 +97,16 @@ const NouvelleCommande: React.FC = () => {
     }, [cart, dishes]);
 
     const handleValidateOrder = () => {
+        if (!user) {
+            presentToast({
+                message: 'Veuillez vous connecter pour commander',
+                duration: 2000,
+                color: 'warning'
+            });
+            history.push('/login');
+            return;
+        }
+
         if (total === 0) {
             presentToast({
                 message: 'Votre panier est vide',
@@ -105,6 +115,7 @@ const NouvelleCommande: React.FC = () => {
             });
             return;
         }
+
         // Fire confetti!
         confetti({
             particleCount: 150,
@@ -126,23 +137,24 @@ const NouvelleCommande: React.FC = () => {
 
         const newOrder: Order = {
             id: `ORD-${Date.now()}`,
-            userId: user?.username || 'guest',
-            username: user?.username || 'Anonyme',
+            userId: user.id,
+            username: user.username,
             date: new Date().toISOString(),
             items: orderItems,
             total: total,
-            status: 'payé'
+            status: 'en cours'
         };
 
         addOrder(newOrder);
 
         presentToast({
-            message: 'Commande validée avec succès !',
+            message: 'Commande validée ! Veuillez procéder au paiement.',
             duration: 3000,
             color: 'success',
             icon: checkmarkCircle
         });
         setCart({});
+        history.push('/historique');
     };
 
     const contentRef = useRef<HTMLIonContentElement>(null);

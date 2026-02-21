@@ -104,6 +104,12 @@ const SideMenu: React.FC = () => {
                         <div className="menu-user-info">
                             <h2 className="menu-username">{user?.username || 'Utilisateur'}</h2>
                             <p className="menu-user-role">{user?.role === 'admin' ? 'Administrateur' : 'Client'}</p>
+                            {user?.role === 'client' && (
+                                <div className="menu-balance-card">
+                                    <span className="balance-label">Solde Sahel Wallet</span>
+                                    <span className="balance-amount">{user.balance.toLocaleString()} FCFA</span>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

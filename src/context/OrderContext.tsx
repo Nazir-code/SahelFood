@@ -5,6 +5,7 @@ import { initialMenu } from '../data/mockMenu';
 interface OrderContextType {
     orders: Order[];
     addOrder: (order: Order) => void;
+    updateOrderStatus: (orderId: string, status: Order['status']) => void;
     getUserOrders: (userId: string) => Order[];
     isLoading: boolean;
 }
@@ -30,11 +31,11 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const demoOrders: Order[] = [
                 {
                     id: 'CMD-7892',
-                    userId: 'client',
+                    userId: 'CLI-001',
                     username: 'client',
                     items: [
-                        { ...initialMenu[2], quantity: 2 },
-                        { ...initialMenu[7], quantity: 1 }
+                        { ...initialMenu[2], quantity: 2, dishId: initialMenu[2].id },
+                        { ...initialMenu[7], quantity: 1, dishId: initialMenu[7].id }
                     ],
                     total: 8000,
                     status: 'payé',
@@ -42,10 +43,10 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 },
                 {
                     id: 'CMD-4521',
-                    userId: 'admin',
+                    userId: 'ADM-001',
                     username: 'admin',
                     items: [
-                        { ...initialMenu[0], quantity: 3 }
+                        { ...initialMenu[0], quantity: 3, dishId: initialMenu[0].id }
                     ],
                     total: 7500,
                     status: 'en cours',
@@ -68,12 +69,18 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setOrders(prev => [order, ...prev]); // New orders first
     };
 
+    const updateOrderStatus = (orderId: string, status: Order['status']) => {
+        setOrders(prev => prev.map(order =>
+            order.id === orderId ? { ...order, status } : order
+        ));
+    };
+
     const getUserOrders = (userId: string) => {
         return orders.filter(order => order.userId === userId);
     };
 
     return (
-        <OrderContext.Provider value={{ orders, addOrder, getUserOrders, isLoading }}>
+        <OrderContext.Provider value={{ orders, addOrder, updateOrderStatus, getUserOrders, isLoading }}>
             {children}
         </OrderContext.Provider>
     );

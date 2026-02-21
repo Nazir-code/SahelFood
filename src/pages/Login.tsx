@@ -70,6 +70,9 @@ const Login: React.FC = () => {
                             <IonButton expand="block" onClick={handleLogin} className="login-button">
                                 Se connecter
                             </IonButton>
+                            <div className="login-footer">
+                                <p>Pas de compte ? <a onClick={() => history.push('/register')}>S'inscrire</a></p>
+                            </div>
                         </IonCardContent>
                     </IonCard>
                 </div>

@@ -8,6 +8,7 @@ import NouvelleCommande from './pages/NouvelleCommande';
 import Profil from './pages/Profil';
 import Historique from './pages/Historique';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import SideMenu from './components/SideMenu';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { MenuProvider } from './context/MenuContext';
@@ -64,6 +65,8 @@ const AppRoutes: React.FC = () => {
         <Route path="/login" exact={true}>
           {isAuthenticated ? <Redirect to={user?.role === 'admin' ? "/dashboard" : "/nouvelle-commande"} /> : <Login />}
         </Route>
+
+        <Route path="/register" component={Register} exact={true} />
 
         {/* Admin Routes */}
         <ProtectedRoute path="/dashboard" component={Dashboard} roles={['admin']} exact={true} />

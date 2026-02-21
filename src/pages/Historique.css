@@ -100,6 +100,9 @@
     margin-top: 16px;
     padding-top: 12px;
     border-top: 2px dashed rgba(var(--ion-color-medium-rgb), 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .order-total-section {
@@ -108,6 +111,13 @@
     gap: 8px;
     color: var(--ion-color-primary);
     font-weight: 700;
+}
+
+.pay-now-btn {
+    --border-radius: 12px;
+    font-weight: 600;
+    margin: 0;
+    --box-shadow: 0 4px 12px rgba(var(--ion-color-success-rgb), 0.2);
 }
 
 .total-label {

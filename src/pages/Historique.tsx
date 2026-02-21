@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
     IonContent, IonHeader, IonPage, IonTitle, IonToolbar,
     IonButtons, IonMenuButton, IonIcon, IonCard, IonCardContent,
-    IonBadge
+    IonBadge, IonButton
 } from '@ionic/react';
 import { useOrders } from '../context/OrderContext';
 import { useAuth } from '../context/AuthContext';
@@ -10,16 +10,26 @@ import {
     receiptOutline,
     calendarOutline,
     cashOutline,
-    chevronForwardOutline,
-    bagHandleOutline
+    bagHandleOutline,
+    cardOutline
 } from 'ionicons/icons';
+import PaymentModal from '../components/PaymentModal';
+import { Order } from '../models/Order';
 import './Historique.css';
 
 const Historique: React.FC = () => {
     const { user } = useAuth();
     const { orders: allOrders, getUserOrders, isLoading } = useOrders();
+    const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+    const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+
     const isAdmin = user?.role === 'admin';
-    const orders = user ? (isAdmin ? allOrders : getUserOrders(user.username)) : [];
+    const orders = user ? (isAdmin ? allOrders : getUserOrders(user.id)) : [];
+
+    const handlePayClick = (order: Order) => {
+        setSelectedOrder(order);
+        setIsPaymentModalOpen(true);
+    };
 
     const formatDate = (dateString: string) => {
         const options: Intl.DateTimeFormatOptions = {
@@ -89,6 +99,18 @@ const Historique: React.FC = () => {
                                             <span className="total-label">Total :</span>
                                             <span className="total-value">{order.total.toLocaleString()} FCFA</span>
                                         </div>
+
+                                        {!isAdmin && order.status !== 'payé' && (
+                                            <IonButton
+                                                size="small"
+                                                color="success"
+                                                onClick={() => handlePayClick(order)}
+                                                className="pay-now-btn"
+                                            >
+                                                <IonIcon icon={cardOutline} slot="start" />
+                                                Payer
+                                            </IonButton>
+                                        )}
                                     </div>
                                 </IonCardContent>
                             </IonCard>
@@ -110,6 +132,12 @@ const Historique: React.FC = () => {
                         </p>
                     </div>
                 )}
+
+                <PaymentModal
+                    isOpen={isPaymentModalOpen}
+                    onClose={() => setIsPaymentModalOpen(false)}
+                    order={selectedOrder}
+                />
             </IonContent>
         </IonPage>
     );
